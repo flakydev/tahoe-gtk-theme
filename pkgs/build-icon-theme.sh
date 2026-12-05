@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Nix-native build of the MacTahoe icon theme.
 # Only the default accent, with the base, light and dark variants.
-# Cursor themes and bold/accent variants are intentionally not installed.
+# The bold panel-icon set is always used. Cursor and accent variants are
+# intentionally not installed.
 set -euo pipefail
 
 : "${SRC:?}"
@@ -32,6 +33,9 @@ install_base() {
     "$dir/"
   cp -a --no-preserve=mode "$SRC/src/status/"{16,22,24,32,symbolic} "$dir/status/"
 
+  # Bold panel icons are the default.
+  cp -a --no-preserve=mode "$SRC/bold/." "$dir/"
+
   rm -f \
     "$dir/places/scalable/user-trash-dark.svg" \
     "$dir/places/scalable/user-trash-full-dark.svg"
@@ -53,6 +57,9 @@ install_light() {
   sed -i "s/MacTahoe/${base}-light/g" "$dir/index.theme"
 
   cp -a --no-preserve=mode "$SRC/src/status/"{16,22,24,32} "$dir/status/"
+
+  # Bold panel icons are the default.
+  cp -a --no-preserve=mode "$SRC/bold/status/"{16,22,24} "$dir/status/"
 
   find "$dir/status/"{16,22,24,32} -maxdepth 1 -type f -name '*.svg' \
     -exec sed -i 's/#f2f2f2/#363636/g' {} +
@@ -91,6 +98,12 @@ install_dark() {
   cp -a --no-preserve=mode "$SRC/src/devices/"{16,22,24,32,symbolic} "$dir/devices/"
   cp -a --no-preserve=mode "$SRC/src/places/"{16,22,24,scalable,symbolic} "$dir/places/"
   cp -a --no-preserve=mode "$SRC/src/status/symbolic" "$dir/status/"
+
+  # Bold panel icons are the default.
+  cp -a --no-preserve=mode "$SRC/bold/actions/symbolic/." "$dir/actions/symbolic/"
+  cp -a --no-preserve=mode "$SRC/bold/apps/symbolic/." "$dir/apps/symbolic/"
+  cp -a --no-preserve=mode "$SRC/bold/devices/symbolic/." "$dir/devices/symbolic/"
+  cp -a --no-preserve=mode "$SRC/bold/status/symbolic/." "$dir/status/symbolic/"
 
   mv -f "$dir/places/scalable/user-trash-dark.svg" \
     "$dir/places/scalable/user-trash.svg"

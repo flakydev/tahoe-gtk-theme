@@ -25,7 +25,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "MacTahoe icon theme for Linux desktops";
+    description = "MacTahoe icon theme with bold panel icons for Linux desktops";
     homepage = "https://github.com/vinceliuice/MacTahoe-icon-theme";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.linux;

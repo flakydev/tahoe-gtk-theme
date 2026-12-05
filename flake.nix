@@ -1,5 +1,5 @@
 {
-  description = "MacTahoe GTK and icon themes packaged for Nix";
+  description = "MacTahoe GTK, GNOME Shell and icon themes packaged for Nix";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

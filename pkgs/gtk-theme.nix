@@ -3,6 +3,7 @@
   stdenv,
   sassc,
   src,
+  gnomeShellVersion ? "48",
 }:
 
 stdenv.mkDerivation {
@@ -21,6 +22,7 @@ stdenv.mkDerivation {
     runHook preInstall
 
     export SRC="${src}"
+    export THEME_GNOME_SHELL_VERSION="${toString gnomeShellVersion}"
 
     bash ${./build-gtk-theme.sh}
 
@@ -28,7 +30,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "MacTahoe GTK theme for Linux desktops";
+    description = "MacTahoe GTK and GNOME Shell theme for Linux desktops";
     homepage = "https://github.com/vinceliuice/MacTahoe-gtk-theme";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
