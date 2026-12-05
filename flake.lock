@@ -1,0 +1,63 @@
+{
+  "nodes": {
+    "mactahoe-gtk-theme": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790557324,
+        "narHash": "sha256-6a42HU49N4ChSm4AyW7i6FYAIENZzDogpZzM51muCbg=",
+        "owner": "vinceliuice",
+        "repo": "MacTahoe-gtk-theme",
+        "rev": "1e45e19f510edb8cde18fa84d6cd5319f60b086b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vinceliuice",
+        "repo": "MacTahoe-gtk-theme",
+        "rev": "1e45e19f510edb8cde18fa84d6cd5319f60b086b",
+        "type": "github"
+      }
+    },
+    "mactahoe-icon-theme": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789030862,
+        "narHash": "sha256-NAahlBOYub0QlqkYStamoCbyWh+H5JG/iFm4Ws9EU3A=",
+        "owner": "vinceliuice",
+        "repo": "MacTahoe-icon-theme",
+        "rev": "839848b9a8a38a92a6936e30c4abe35cc6f2546d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vinceliuice",
+        "repo": "MacTahoe-icon-theme",
+        "rev": "839848b9a8a38a92a6936e30c4abe35cc6f2546d",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "mactahoe-gtk-theme": "mactahoe-gtk-theme",
+        "mactahoe-icon-theme": "mactahoe-icon-theme",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
